@@ -1,0 +1,9 @@
+category_id,category_name,category_group,default_rate_type
+CAT01,Janitorial,Soft Services,fixed_monthly
+CAT02,HVAC Maintenance,Hard Services,hourly
+CAT03,Electrical,Hard Services,hourly
+CAT04,Plumbing,Hard Services,hourly
+CAT05,Landscaping,Soft Services,per_visit
+CAT06,Security,Soft Services,hourly
+CAT07,Pest Control,Soft Services,per_visit
+CAT08,Waste Management,Soft Services,per_visit

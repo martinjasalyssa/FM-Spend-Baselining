@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: dim_sites
+    description: Sites with client attributes.
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+
+  - name: dim_vendors
+    description: Vendors with their primary service category.
+    columns:
+      - name: vendor_id
+        tests: [unique, not_null]
+
+  - name: fct_invoice_lines
+    description: Every invoice line with contract pricing, exception flags, and validated amount.
+    columns:
+      - name: invoice_line_id
+        description: Primary key.
+        tests: [unique, not_null]
+      - name: contracted_rate
+        description: Rate from the contract active for the service month. Null when no contract was found.
+      - name: expected_amount
+        description: Quantity x contracted rate.
+      - name: exception_type
+        description: Highest priority exception on the line (duplicate, missing contract, rate, extension).
+      - name: recoverable_amount
+        description: Dollars that can be pursued as a vendor credit.
+        tests: [non_negative]
+      - name: validated_amount
+        description: Spend after removing duplicates and billing above contract. Used for baselining.
+
+  - name: fct_pricing_exceptions
+    description: Review queue of invoice lines that failed pricing validation.
+    columns:
+      - name: invoice_line_id
+        tests: [unique, not_null]
+      - name: exception_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['duplicate_billing', 'no_active_contract', 'rate_over_contract', 'extension_error']
+
+  - name: fct_monthly_spend
+    description: Site x service category x month spend, zero filled.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: ['site_id', 'category_id', 'service_month']
+    columns:
+      - name: validated_amount
+        tests: [not_null, non_negative]
+
+  - name: baseline_site_category
+    description: >
+      Trailing 12 month baseline for each site and service category, ending at
+      the baseline_end_month var. Includes average, volatility, and cost per square foot.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: ['site_id', 'category_id']
+    columns:
+      - name: months_in_window
+        tests:
+          - within_range:
+              arguments:
+                min_value: 12
+                max_value: 12
+      - name: baseline_annual_spend
+        tests: [not_null, non_negative]
+
+  - name: rpt_spend_vs_baseline
+    description: Post-baseline months compared to the baseline average and the same month in the baseline year.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: ['site_id', 'category_id', 'service_month']
+
+  - name: rpt_site_ytd_summary
+    description: Year to date spend, variance, and open recoveries by site.
+    columns:
+      - name: site_id
+        tests: [unique, not_null]

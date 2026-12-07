@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_clients
+    columns:
+      - name: client_id
+        tests: [unique, not_null]
+
+  - name: stg_sites
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+      - name: client_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clients')
+                field: client_id
+      - name: square_feet
+        tests: [not_null, non_negative]
+
+  - name: stg_vendors
+    columns:
+      - name: vendor_id
+        tests: [unique, not_null]
+
+  - name: stg_service_categories
+    columns:
+      - name: category_id
+        tests: [unique, not_null]
+      - name: category_group
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Hard Services', 'Soft Services']
+
+  - name: stg_contract_rates
+    columns:
+      - name: contract_id
+        tests: [unique, not_null]
+      - name: rate_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['hourly', 'fixed_monthly', 'per_visit']
+      - name: contracted_rate
+        tests: [not_null, non_negative]
+
+  - name: stg_invoice_lines
+    columns:
+      - name: invoice_line_id
+        tests: [unique, not_null]
+      - name: site_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sites')
+                field: site_id
+      - name: vendor_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_vendors')
+                field: vendor_id
+      - name: category_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_service_categories')
+                field: category_id
+      - name: rate_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['hourly', 'fixed_monthly', 'per_visit']

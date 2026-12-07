@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: clients
+    description: Client accounts in the portfolio.
+  - name: sites
+    description: Client facilities with location, type, and rentable square feet.
+  - name: vendors
+    description: Facilities management service providers.
+  - name: service_categories
+    description: Hard and soft service categories and how each is typically billed.
+  - name: contract_rates
+    description: Contracted rate by site, vendor, and service with effective dates (2025 term and 2026 renewal).
+  - name: invoice_lines
+    description: AP invoice line detail by service month (Jan 2025 to Sep 2026).

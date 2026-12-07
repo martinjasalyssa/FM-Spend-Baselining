@@ -1,0 +1,13 @@
+site_id,client_id,site_name,city,state,region,square_feet,site_type
+S001,C100,Northgate Plant 1,Dayton,OH,Midwest,410000,Manufacturing
+S002,C100,Northgate Plant 2,Fort Wayne,IN,Midwest,365000,Manufacturing
+S003,C100,Northgate Distribution Center,Memphis,TN,Southeast,520000,Warehouse
+S004,C100,Northgate HQ,Columbus,OH,Midwest,88000,Office
+S005,C200,Meridian Main Campus,Charlotte,NC,Southeast,640000,Hospital
+S006,C200,Meridian North Clinic,Raleigh,NC,Southeast,72000,Clinic
+S007,C200,Meridian Imaging Center,Greenville,SC,Southeast,41000,Clinic
+S008,C200,Meridian Admin Building,Charlotte,NC,Southeast,95000,Office
+S009,C300,Bluestone Tower,Chicago,IL,Midwest,310000,Office
+S010,C300,Bluestone Operations Center,Phoenix,AZ,West,145000,Office
+S011,C300,Bluestone Data Center,Dallas,TX,South,120000,Data Center
+S012,C300,Bluestone Midtown Office,New York,NY,Northeast,68000,Office

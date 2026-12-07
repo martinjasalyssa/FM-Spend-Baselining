@@ -1,0 +1,7 @@
+fm_spend_baselining:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: fm_spend.duckdb
+      threads: 4

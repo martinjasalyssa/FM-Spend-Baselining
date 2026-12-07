@@ -1,0 +1,62 @@
+name: 'fm_spend_baselining'
+version: '1.0.0'
+config-version: 2
+
+profile: 'fm_spend_baselining'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # last month of the baseline period (trailing 12 months ends here)
+  baseline_end_month: '2025-12-01'
+  # spend variance vs baseline that gets flagged for review
+  variance_threshold_pct: 0.10
+  # ignore variances smaller than this many dollars
+  min_variance_amount: 500
+  # billed vs contracted rate tolerance before a line is an exception
+  rate_tolerance_pct: 0.005
+  # rounding tolerance for quantity x rate vs line amount
+  amount_tolerance: 0.05
+
+models:
+  fm_spend_baselining:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  fm_spend_baselining:
+    +schema: raw
+    clients:
+      +column_types:
+        client_id: varchar
+    sites:
+      +column_types:
+        square_feet: integer
+    contract_rates:
+      +column_types:
+        contracted_rate: decimal(12,2)
+        effective_start_date: date
+        effective_end_date: date
+    invoice_lines:
+      +column_types:
+        invoice_date: date
+        service_month: date
+        quantity: decimal(10,2)
+        billed_rate: decimal(12,2)
+        line_amount: decimal(14,2)

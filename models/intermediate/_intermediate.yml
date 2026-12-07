@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_month_spine
+    description: Calendar of service months from the first to the last invoice.
+    columns:
+      - name: month_start
+        tests: [unique, not_null]
+
+  - name: int_invoice_lines_priced
+    description: >
+      Invoice lines joined to the contract rate effective for the service month,
+      with exception flags, recoverable amount, and validated spend.
+    columns:
+      - name: invoice_line_id
+        tests: [unique, not_null]
+      - name: exception_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['none', 'duplicate_billing', 'no_active_contract', 'rate_over_contract', 'extension_error']
+      - name: recoverable_amount
+        tests: [not_null, non_negative]
+      - name: validated_amount
+        tests: [not_null]
